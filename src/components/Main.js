@@ -16,9 +16,9 @@ class Main extends React.Component
             .then(response => response.json())
             .then(data => this.setState({ movies: data.Search }));
     }
-    searchMovie = (str) =>
+    searchMovie = (str, type = 'all') =>
     {
-        fetch(`https://www.omdbapi.com/?apikey=eb4abd77&s=${str}`)
+        fetch(`https://www.omdbapi.com/?apikey=eb4abd77&s=${str}${type != 'all' ? `&type=${type}` : ''}`)
             .then(response => response.json())
             .then(data => this.setState({ movies: data.Search }));
     }
@@ -28,7 +28,8 @@ class Main extends React.Component
             <main>
                 <Search searchMovie={ this.searchMovie } />
                 {
-                    this.state.movies.length == 0
+                    this.state.movies == null ? <h2>Ничего не найдено</h2> :
+                        this.state.movies.length == 0
                         ?
                         <Preloader />
                         :

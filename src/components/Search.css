@@ -14,3 +14,9 @@
         outline:none;
         border-bottom:solid 1px #CCC;
     }
+.radio
+{
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+}
